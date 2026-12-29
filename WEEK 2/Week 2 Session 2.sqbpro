@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="D:/DB Creation.DB" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="3"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1645"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="Appointments" custom_title="0" dock_id="1" table="4,12:mainAppointments"/><dock_state state="000000ff00000000fd00000001000000020000000000000000fc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000ffffffff0000011300ffffff000000000000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings/></tab_browse><tab_sql><sql name="SQL 1*">SELECT COUNT(*) AS total_patients FROM Patients;
+SELECT COUNT(*) AS total_appointments FROM Appointments;
+SELECT COUNT(*) AS cancelled FROM Appointments WHERE status = 'Cancelled';
+SELECT SUM(fee_paid) AS total_fee_collected FROM Appointments;
+SELECT AVG(fee_paid) AS average_fee FROM Appointments;
+SELECT AVG(fee_paid) AS average_completed_fee FROM Appointments WHERE status = 'Completed';
+SELECT MIN(consultation_fee) AS lowest_fee, MAX(consultation_fee) AS highest_fee FROM Doctors;
+SELECT MAX(age) AS oldest, MIN(age) AS youngest FROM Patients;
+
+
+SELECT doctor_id, COUNT(*) AS appointments FROM Appointments GROUP BY doctor_id;
+SELECT doctor_id, SUM(fee_paid) AS total_fee FROM Appointments GROUP BY doctor_id ORDER BY total_fee DESC;
+SELECT city, COUNT(*) AS patients FROM Patients GROUP BY city ORDER BY patients DESC;
+SELECT status, COUNT(*) AS total FROM Appointments GROUP BY status;
+SELECT appointment_date, COUNT(*) AS appointments, SUM(fee_paid) AS fee FROM Appointments GROUP BY appointment_date;
+
+
+SELECT doctor_id, COUNT(*) AS appointments FROM Appointments GROUP BY doctor_id HAVING COUNT(*) &gt; 2;
+SELECT city, COUNT(*) AS patients FROM Patients GROUP BY city HAVING COUNT(*) &gt; 1;
+SELECT doctor_id, SUM(fee_paid) AS total_fee FROM Appointments GROUP BY doctor_id HAVING SUM(fee_paid) &gt;= 1000;
+SELECT doctor_id, COUNT(*) AS completed FROM Appointments WHERE status = 'Completed' GROUP BY doctor_id HAVING COUNT(*) &gt;= 2;
+SELECT name, age,
+       CASE WHEN age &lt; 18 THEN 'Child'
+            WHEN age &lt; 60 THEN 'Adult'
+            ELSE 'Senior' END AS age_group
+FROM Patients;
+SELECT CASE WHEN age &lt; 18 THEN 'Child'
+            WHEN age &lt; 60 THEN 'Adult'
+            ELSE 'Senior' END AS age_group,
+       COUNT(*) AS patients
+FROM Patients
+GROUP BY age_group;
+SELECT name, consultation_fee,
+       CASE WHEN consultation_fee &lt;= 300 THEN 'Low'
+            WHEN consultation_fee &lt;= 500 THEN 'Medium'
+            ELSE 'Premium' END AS fee_category
+FROM Doctors;
+
+SELECT name, consultation_fee, consultation_fee * 0.9 AS fee_after_discount FROM Doctors;
+SELECT ROUND(COUNT(CASE WHEN status = 'Cancelled' THEN 1 END) * 100.0 / COUNT(*), 1) AS cancellation_percent FROM Appointments;
+SELECT SUM(CASE WHEN status = 'Completed' THEN 1 ELSE 0 END) AS completed,
+       SUM(CASE WHEN status = 'Cancelled' THEN 1 ELSE 0 END) AS cancelled
+FROM Appointments;
+
+SELECT SUM(fee_paid) AS total_fee_collected FROM Appointments;
+SELECT AVG(fee_paid) AS average_completed_fee FROM Appointments WHERE status = 'Completed';
+SELECT doctor_id, COUNT(*) AS appointments FROM Appointments GROUP BY doctor_id ORDER BY appointments DESC;
+SELECT city, COUNT(*) AS patients FROM Patients GROUP BY city HAVING COUNT(*) &gt; 1;
+SELECT COUNT(*) AS cancelled FROM Appointments WHERE status = 'Cancelled';
+SELECT ROUND(COUNT(CASE WHEN status = 'Cancelled' THEN 1 END) * 100.0 / COUNT(*), 1) AS cancellation_percent FROM Appointments;
+SELECT CASE WHEN age &lt; 18 THEN 'Child' WHEN age &lt; 60 THEN 'Adult' ELSE 'Senior' END AS age_group, COUNT(*) AS patients FROM Patients GROUP BY age_group;
+SELECT doctor_id, SUM(fee_paid) AS total_fee FROM Appointments GROUP BY doctor_id ORDER BY total_fee DESC;
+SELECT appointment_date, SUM(fee_paid) AS fee FROM Appointments GROUP BY appointment_date ORDER BY fee DESC;
+
+
+
+</sql><current_tab id="0"/></tab_sql></sqlb_project>
